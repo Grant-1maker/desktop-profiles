@@ -56,6 +56,14 @@ else
     echo "  ! Dash to Panel not installed — skipping patch."
 fi
 
+echo "== Patching Liquid Glass top bar height (if present) =="
+LG="$HOME/.local/share/gnome-shell/extensions/liquid-glass@thinkingcoding1231.gmail.com"
+if [ -d "$LG" ]; then
+    python3 "$SRC/patches/liquid-glass-topbar-height.py" "$LG" || true
+else
+    echo "  ! Liquid Glass not installed — skipping patch."
+fi
+
 echo
 echo "Done. Log out and back in once so GNOME Shell reloads extensions."
-echo "Then install GameBoost from https://github.com/grantdong1-maker/gameboost"
+echo "Then install GameBoost from https://github.com/Grant-1maker/gameboost"

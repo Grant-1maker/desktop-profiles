@@ -15,6 +15,7 @@ assets/
   autostart/   Hidden autostart overrides (Remmina, Orca, NVIDIA, etc.)
 patches/
   dash-to-panel-disable.patch   Null-guard for Dash to Panel's disable()
+  liquid-glass-topbar-height.py Top bar height guard for Liquid Glass
 ```
 
 ## Installation
@@ -40,6 +41,7 @@ The installer copies everything into XDG user directories (`~/.local/share`, `~/
 - Animated wallpaper was deliberately removed; only static wallpapers are used.
 - `assets/css/liquid-glass-managed-blocks.css` documents the two CSS blocks GameBoost injects into Liquid Glass (`UBUNTU_DOCK_SQUARE` and `WINDOWS_TOPBAR_HIDE`).
 - Dash to Panel settings are left entirely to the user and persist across profile switches. The patch prevents a `panelManager is null` error when leaving Windows mode.
+- The Liquid Glass patch keeps the macOS top bar from collapsing to a few pixels after a profile switch. It clamps the measured height, clears a stale inline panel style and re-measures shortly after the glass is rebuilt.
 
 ## License / third-party assets
 
